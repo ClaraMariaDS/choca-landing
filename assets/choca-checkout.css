@@ -1,0 +1,186 @@
+/* Choca — estilo de marca para Carrito y Finalizar compra (checkout de bloques y clásico).
+ * Solo se carga en esas páginas. */
+
+body.woocommerce-checkout,
+body.woocommerce-cart {
+	--choca-navy: #284654;
+	--choca-red: #BC4E4F;
+	--choca-peach: #EFC196;
+	--choca-cream: #F9F2E8;
+	--choca-line: #E6D9C6;
+	--choca-line-strong: #C9B9A2;
+	--choca-muted: #4E6672;
+	--choca-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+	--choca-body: 'Source Sans 3', system-ui, sans-serif;
+	background: var(--choca-cream) !important;
+	color: var(--choca-navy);
+	font-family: var(--choca-body);
+}
+
+/* Header del tema en estas páginas: sin la frase de WordPress y con el color de marca. */
+body.woocommerce-checkout .site-description,
+body.woocommerce-cart .site-description { display: none !important; }
+body.woocommerce-checkout .site-title a,
+body.woocommerce-cart .site-title a { color: var(--choca-navy) !important; font-family: var(--choca-display); font-weight: 800; }
+
+/* Título de la página */
+body.woocommerce-checkout .entry-title,
+body.woocommerce-cart .entry-title,
+body.woocommerce-checkout .page-title,
+body.woocommerce-cart .page-title {
+	font-family: var(--choca-display) !important; font-weight: 800 !important; color: var(--choca-navy) !important;
+	font-size: clamp(30px, 4vw, 44px) !important; line-height: 1.08; letter-spacing: -0.01em;
+}
+
+/* Tipografías y colores generales */
+.wc-block-checkout, .wc-block-cart, .woocommerce-checkout form.checkout, .woocommerce-cart .woocommerce {
+	font-family: var(--choca-body); color: var(--choca-navy);
+}
+.wc-block-components-title,
+.wc-block-components-checkout-step__title,
+.wc-block-cart__totals-title,
+.woocommerce-checkout h3, #order_review_heading {
+	font-family: var(--choca-display) !important; font-weight: 800 !important; color: var(--choca-navy) !important;
+	font-size: 20px !important; text-transform: none !important; letter-spacing: 0 !important;
+}
+.wc-block-components-checkout-step__description,
+.wc-block-components-product-metadata,
+.wc-block-components-product-details,
+.wc-block-components-totals-item__description { color: var(--choca-muted) !important; }
+
+/* Campos */
+.wc-block-components-text-input input,
+.wc-block-components-text-input textarea,
+.wc-block-components-combobox .wc-block-components-combobox-control input,
+.wc-blocks-components-select .wc-blocks-components-select__select,
+.wc-block-components-textarea,
+.woocommerce form .form-row .input-text,
+.woocommerce form .form-row select,
+.select2-container--default .select2-selection--single {
+	background: #FFFFFF !important;
+	border: 1.5px solid var(--choca-line-strong) !important;
+	border-radius: 10px !important;
+	color: var(--choca-navy) !important;
+	box-shadow: none !important;
+	font-family: var(--choca-body) !important;
+}
+.wc-block-components-text-input input:focus,
+.wc-block-components-combobox .wc-block-components-combobox-control input:focus,
+.wc-blocks-components-select .wc-blocks-components-select__select:focus,
+.woocommerce form .form-row .input-text:focus,
+.woocommerce form .form-row select:focus {
+	border-color: var(--choca-navy) !important;
+	outline: 2px solid rgba(40, 70, 84, .18) !important; outline-offset: 0;
+}
+.wc-block-components-text-input label,
+.wc-block-components-combobox .wc-block-components-combobox-control label,
+.wc-blocks-components-select__label { color: var(--choca-muted) !important; }
+.wc-block-components-validation-error, .wc-block-components-text-input.has-error label { color: #A63E3F !important; }
+.wc-block-components-text-input.has-error input { border-color: #A63E3F !important; }
+
+/* Checkbox */
+.wc-block-components-checkbox .wc-block-components-checkbox__input[type=checkbox] {
+	border: 1.5px solid var(--choca-line-strong) !important; border-radius: 4px !important; background: #FFFFFF !important;
+}
+.wc-block-components-checkbox .wc-block-components-checkbox__input[type=checkbox]:checked { background: var(--choca-navy) !important; border-color: var(--choca-navy) !important; }
+.wc-block-components-checkbox .wc-block-components-checkbox__mark { fill: #FFFFFF !important; }
+
+/* Opciones de envío y de pago */
+.wc-block-components-radio-control__option,
+.wc-block-components-radio-control-accordion-option,
+.wc-block-components-shipping-rates-control__package .wc-block-components-radio-control__option {
+	background: #FFFFFF; border-radius: 12px !important;
+}
+.wc-block-components-radio-control--highlight-checked .wc-block-components-radio-control-accordion-option--checked-option-highlighted,
+.wc-block-components-radio-control--highlight-checked label.wc-block-components-radio-control__option--checked-option-highlighted {
+	box-shadow: inset 0 0 0 2px var(--choca-navy) !important;
+}
+.wc-block-components-radio-control__input:checked { border-color: var(--choca-navy) !important; }
+.wc-block-components-radio-control__input:checked::before { background: var(--choca-navy) !important; }
+
+/* Botones */
+.wc-block-components-button:not(.is-link),
+.wc-block-components-checkout-place-order-button,
+.wc-block-cart__submit-button,
+.woocommerce #place_order,
+.woocommerce a.checkout-button,
+.woocommerce button.button.alt {
+	background: var(--choca-navy) !important; color: var(--choca-cream) !important;
+	border: 0 !important; border-radius: 12px !important;
+	min-height: 56px; font-family: var(--choca-display) !important; font-weight: 800 !important;
+	font-size: 16px !important; letter-spacing: .04em; text-transform: none !important;
+}
+.wc-block-components-button:not(.is-link):hover,
+.wc-block-components-checkout-place-order-button:hover,
+.woocommerce #place_order:hover { background: #1F3843 !important; }
+.wc-block-components-button.is-link,
+.wc-block-components-checkout-return-to-cart-button,
+.wc-block-components-totals-coupon-link,
+.wc-block-components-panel__button { color: var(--choca-navy) !important; }
+
+/* Resumen del pedido: tarjeta blanca */
+.wp-block-woocommerce-checkout-order-summary-block,
+.wc-block-cart__sidebar .wp-block-woocommerce-cart-totals-block,
+.woocommerce-checkout #order_review {
+	background: #FFFFFF !important;
+	border: 1px solid var(--choca-line) !important;
+	border-radius: 16px !important;
+	overflow: hidden;
+}
+.wc-block-components-order-summary-item__quantity {
+	background: var(--choca-navy) !important; color: var(--choca-cream) !important; border: 0 !important; box-shadow: none !important;
+}
+.wc-block-components-order-summary-item__image img { border-radius: 10px; }
+.wc-block-components-product-name { font-weight: 700 !important; color: var(--choca-navy) !important; }
+.wc-block-components-totals-wrapper { border-top-color: var(--choca-line) !important; }
+.wc-block-components-totals-item__label, .wc-block-components-totals-item__value { color: var(--choca-navy); }
+.wc-block-components-totals-footer-item .wc-block-components-totals-item__label,
+.wc-block-components-totals-footer-item .wc-block-components-totals-item__value {
+	font-family: var(--choca-display) !important; font-weight: 800 !important; font-size: 22px !important;
+}
+
+/* Avisos */
+.wc-block-components-notice-banner { border-radius: 12px !important; }
+.wc-block-components-notice-banner.is-error { border-color: #A63E3F !important; }
+
+/* Separaciones más aireadas */
+.wc-block-checkout__main .wc-block-components-checkout-step { margin-bottom: 32px !important; }
+@media (max-width: 699px) {
+	body.woocommerce-checkout .entry-title, body.woocommerce-cart .entry-title { font-size: 30px !important; }
+	.wp-block-woocommerce-checkout-order-summary-block { border-radius: 12px !important; }
+}
+
+/* Carrito vacío: centrado, con márgenes y sin "Nuevo en la tienda" (hay un solo producto). */
+.wp-block-woocommerce-empty-cart-block { max-width: 560px; margin: 0 auto !important; padding: 8px 20px 56px !important; text-align: center; }
+.wp-block-woocommerce-empty-cart-block .wc-block-cart__empty-cart__title {
+	font-family: var(--choca-display) !important; font-weight: 800 !important; color: var(--choca-navy) !important;
+	font-size: clamp(24px, 5vw, 32px) !important; line-height: 1.15; margin: 24px 0 24px !important; text-align: center;
+}
+.wp-block-woocommerce-empty-cart-block .wp-block-separator,
+.wp-block-woocommerce-empty-cart-block .wp-block-heading:not(.wc-block-cart__empty-cart__title),
+.wp-block-woocommerce-empty-cart-block .wp-block-woocommerce-product-new,
+.wp-block-woocommerce-empty-cart-block .wp-block-woocommerce-product-collection { display: none !important; }
+.wp-block-woocommerce-empty-cart-block .wp-block-buttons { justify-content: center; }
+.wp-block-woocommerce-empty-cart-block a { text-decoration: none !important; }
+.wp-block-woocommerce-empty-cart-block .wp-block-button__link,
+.wp-block-woocommerce-empty-cart-block .wc-block-components-button,
+.wp-block-woocommerce-empty-cart-block a.button {
+	display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px !important;
+	background: var(--choca-navy) !important; color: var(--choca-cream) !important; border-radius: 12px !important;
+	font-family: var(--choca-display); font-weight: 800; font-size: 16px;
+}
+
+/* Carrito con productos: el tema le da márgenes negativos al bloque "ancho" y en mobile se sale de la pantalla.
+ * Se centra con un ancho máximo y márgenes laterales. */
+body.woocommerce-cart .wp-block-woocommerce-cart,
+body.woocommerce-cart .page-content > .alignwide,
+body.woocommerce-cart .page-content > .alignfull {
+	width: auto !important; max-width: 1100px !important; margin-left: auto !important; margin-right: auto !important;
+	padding-left: 16px !important; padding-right: 16px !important; box-sizing: border-box;
+}
+body.woocommerce-cart .wc-block-components-product-name { text-decoration: none !important; font-weight: 700; color: var(--choca-navy) !important; }
+body.woocommerce-cart .wc-block-cart__submit-button { text-decoration: none !important; }
+
+/* Resumen del pedido: aire interno para que el contenido no toque los bordes de la tarjeta. */
+.wp-block-woocommerce-checkout-order-summary-block,
+.wc-block-cart__sidebar .wp-block-woocommerce-cart-totals-block { padding: 4px 20px !important; }

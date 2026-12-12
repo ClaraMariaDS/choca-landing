@@ -1,0 +1,278 @@
+/* Choca Landing — estilos del bloque de compra y la barra fija.
+ * Todo está dentro de .choca-hero / .choca-barra para no tocar el resto del sitio.
+ * Colores y tipografías de la marca en las variables de abajo. */
+
+.choca-hero,
+.choca-barra {
+	--choca-navy: #284654;      /* texto, botones principales */
+	--choca-red: #BC4E4F;       /* etiquetas */
+	--choca-peach: #EFC196;     /* asistente, acentos */
+	--choca-cream: #F9F2E8;     /* fondo de página */
+	--choca-white: #FFFFFF;
+	--choca-line: #E6D9C6;      /* bordes suaves */
+	--choca-line-strong: #C9B9A2;
+	--choca-muted: #4E6672;     /* texto secundario */
+	--choca-green: #146C3A;     /* cuotas */
+	--choca-green-bg: #EAF3EC;
+	--choca-green-line: #C7DFCD;
+	--choca-wa: #1A7F45;        /* ícono de WhatsApp */
+	--choca-low: #A63E3F;       /* "Quedan pocas" */
+	--choca-font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+	--choca-font-body: 'Source Sans 3', system-ui, sans-serif;
+	--choca-radius: 12px;
+	color: var(--choca-navy);
+	font-family: var(--choca-font-body);
+	font-size: 16px;
+	line-height: 1.5;
+	box-sizing: border-box;
+}
+.choca-hero *,
+.choca-barra * { box-sizing: border-box; }
+.choca-hero p { margin: 0; }
+.choca-oculto { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important; padding: 0 !important; margin: -1px !important; }
+
+/* ---------- Layout: mobile primero ---------- */
+.choca-hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 24px;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 16px 16px 28px;
+}
+@media (min-width: 1024px) {
+	.choca-hero {
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		grid-template-rows: auto 1fr;
+		grid-template-areas: "gal head" "gal compra";
+		column-gap: 56px;
+		row-gap: 24px;
+		align-items: start;
+		padding: 40px 0 64px;
+	}
+	.choca-hero__head { grid-area: head; }
+	.choca-hero__galeria { grid-area: gal; }
+	.choca-hero__compra { grid-area: compra; }
+}
+/* Mobile: título y precio, después la foto, después la compra (orden del HTML). */
+.choca-hero__head { display: flex; flex-direction: column; gap: 14px; }
+@media (max-width: 1023px) {
+	.choca-hero { gap: 18px; }
+	/* Miniaturas en una sola fila que se desliza, para que la galería no ocupe toda la pantalla. */
+	.choca-hero .flex-control-thumbs { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; padding-bottom: 4px !important; scrollbar-width: none; }
+	.choca-hero .flex-control-thumbs::-webkit-scrollbar { display: none; }
+	.choca-hero .flex-control-thumbs li { flex: 0 0 64px; scroll-snap-align: start; }
+}
+
+/* ---------- Galería (la de WooCommerce, con estilo de marca) ---------- */
+.choca-hero__galeria { position: relative; }
+.choca-hero .woocommerce-product-gallery { width: 100% !important; float: none !important; margin: 0 !important; }
+.choca-hero .woocommerce-product-gallery__wrapper,
+.choca-hero .woocommerce-product-gallery .flex-viewport { border-radius: 20px; overflow: hidden; background: #EFE4D3; }
+.choca-hero .woocommerce-product-gallery img { display: block; width: 100%; height: auto; }
+.choca-hero .flex-control-thumbs { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 8px 0 0 !important; padding: 0 !important; list-style: none; }
+.choca-hero .flex-control-thumbs li { width: auto !important; float: none !important; margin: 0 !important; }
+.choca-hero .flex-control-thumbs img { border-radius: 10px; border: 2px solid transparent; opacity: .75; cursor: pointer; }
+.choca-hero .flex-control-thumbs img.flex-active { border-color: var(--choca-navy); opacity: 1; }
+.choca-hero .woocommerce-product-gallery__trigger { z-index: 3; }
+.choca-badge {
+	position: absolute; top: 12px; left: 12px; z-index: 2;
+	background: var(--choca-navy); color: var(--choca-cream);
+	font-family: var(--choca-font-display); font-weight: 700; font-size: 14px;
+	padding: 6px 12px; border-radius: 100px;
+}
+@media (min-width: 1024px) { .choca-badge { top: 20px; left: 20px; padding: 8px 16px; } }
+
+/* ---------- Columna de compra ---------- */
+.choca-hero__compra { display: flex; flex-direction: column; gap: 20px; }
+@media (min-width: 1024px) { .choca-hero__compra { gap: 24px; } }
+
+.choca-encabezado { display: flex; flex-direction: column; gap: 8px; }
+.choca-eyebrow { font-family: var(--choca-font-display); font-weight: 700; font-size: 16px; color: var(--choca-red); }
+.choca-titulo { margin: 0; font-family: var(--choca-font-display); font-weight: 800; font-size: 30px; line-height: 1.08; letter-spacing: -0.01em; color: var(--choca-navy); }
+.choca-bajada, .choca-bajada p { font-size: 17px; color: var(--choca-muted); margin: 0; }
+@media (min-width: 1024px) {
+	.choca-titulo { font-size: 44px; }
+	.choca-bajada, .choca-bajada p { font-size: 19px; }
+}
+
+.choca-precio { display: flex; flex-direction: column; gap: 4px; }
+.choca-precio__linea { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 16px; color: var(--choca-muted); }
+.choca-precio__linea .woocommerce-Price-amount { font-family: var(--choca-font-display); font-weight: 800; font-size: 30px; line-height: 1.1; color: var(--choca-navy); }
+@media (min-width: 1024px) { .choca-precio__linea .woocommerce-Price-amount { font-size: 36px; } }
+.choca-precio__cuotas { font-weight: 700; color: var(--choca-green); }
+.choca-precio__nota { font-size: 14px; color: var(--choca-muted); }
+
+.choca-label { font-family: var(--choca-font-display); font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--choca-muted); }
+
+/* ---------- Asistente ---------- */
+.choca-asistente { background: var(--choca-white); border: 1px solid var(--choca-line); border-radius: 16px; overflow: hidden; }
+.choca-asistente__head { padding: 16px; background: var(--choca-peach); display: flex; flex-direction: column; gap: 2px; }
+.choca-asistente__head .choca-label { color: var(--choca-navy); }
+.choca-asistente__intro { font-size: 16px; }
+.choca-asistente__paso { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.choca-asistente__paso[data-paso="2"] { padding-top: 0; }
+.choca-asistente__paso[hidden], .choca-reco[hidden] { display: none; }
+.choca-pregunta { font-family: var(--choca-font-display); font-weight: 800; font-size: 17px; }
+.choca-ayuda { margin-top: -6px !important; font-size: 15px; color: var(--choca-muted); }
+.choca-ayuda strong { color: var(--choca-navy); }
+.choca-pista { font-size: 14px; color: var(--choca-muted); }
+.choca-opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.choca-opcion {
+	min-height: 64px; border-radius: 12px; border: 1.5px solid var(--choca-line-strong); background: var(--choca-white); color: var(--choca-navy);
+	display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 10px 12px; text-align: left; cursor: pointer;
+	font-family: var(--choca-font-body);
+}
+.choca-opcion__label { font-weight: 700; font-size: 16px; line-height: 1.25; }
+.choca-opcion__sub { font-size: 14px; color: var(--choca-muted); }
+.choca-opcion.is-on { border: 2px solid var(--choca-navy); background: var(--choca-navy); color: var(--choca-cream); }
+.choca-opcion.is-on .choca-opcion__sub { color: var(--choca-peach); }
+.choca-reco { margin: 0 16px 16px; padding: 16px; border-radius: 12px; background: var(--choca-navy); color: var(--choca-cream); display: flex; align-items: center; gap: 14px; }
+.choca-reco__icono { flex: none; color: var(--choca-peach); display: flex; }
+.choca-reco__titulo { font-size: 14px; color: var(--choca-line); }
+.choca-reco__medida { font-family: var(--choca-font-display); font-weight: 800; font-size: 22px; line-height: 1.2; }
+.choca-reco__nota { font-size: 15px; color: var(--choca-line); }
+.choca-asistente__pie { padding: 12px 16px; border-top: 1px solid var(--choca-line); }
+.choca-link { color: var(--choca-navy); font-weight: 600; font-size: 15px; text-decoration: underline; }
+.choca-link:hover { color: var(--choca-red); }
+
+/* ---------- Formulario de variaciones (WooCommerce) ---------- */
+.choca-form form.cart { margin: 0; display: flex; flex-direction: column; gap: 20px; }
+.choca-form table.variations, .choca-form table.variations tbody, .choca-form table.variations tr,
+.choca-form table.variations th, .choca-form table.variations td { display: block; width: 100%; border: 0; padding: 0; margin: 0; background: none; }
+.choca-form table.variations { margin: 0 !important; }
+.choca-form table.variations tr { margin-bottom: 18px; }
+.choca-form table.variations tr:last-child { margin-bottom: 0; }
+.choca-form table.variations th label { display: block; margin-bottom: 10px; font-family: var(--choca-font-display); font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--choca-navy); }
+.choca-form .choca-valor { font-weight: 500; text-transform: none; letter-spacing: 0; }
+
+.choca-botones { display: grid; gap: 8px; }
+.choca-botones--largo { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.choca-botones--ancho { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.choca-botones--largo button, .choca-botones--ancho button {
+	height: 48px; border-radius: 10px; border: 1.5px solid var(--choca-line-strong); background: var(--choca-white); color: var(--choca-navy);
+	font-family: var(--choca-font-display); font-weight: 700; font-size: 15px; cursor: pointer; padding: 0 4px;
+}
+.choca-botones--largo button.is-on, .choca-botones--ancho button.is-on { border: 2px solid var(--choca-navy); background: var(--choca-navy); color: var(--choca-cream); }
+.choca-botones--color { display: flex; flex-wrap: wrap; gap: 10px; }
+.choca-swatch { width: 48px; height: 48px; border-radius: 100px; border: 2px solid transparent; padding: 4px; background: transparent; cursor: pointer; }
+.choca-swatch span { display: block; width: 100%; height: 100%; border-radius: 100px; }
+.choca-swatch.is-on { border-color: var(--choca-navy); background: var(--choca-white); }
+.choca-hero button:focus-visible, .choca-hero a:focus-visible, .choca-barra a:focus-visible { outline: 3px solid var(--choca-red); outline-offset: 2px; }
+
+/* "Tu selección" reemplaza al bloque de precio/stock nativo de la variación. */
+.choca-form .woocommerce-variation.single_variation { display: none !important; }
+.choca-form .single_variation_wrap { display: flex; flex-direction: column; gap: 20px; }
+/* Dos columnas: la miniatura sola a la izquierda; a la derecha todo el texto y el precio debajo. */
+.choca-sel { background: var(--choca-white); border: 1px solid var(--choca-line); border-radius: 14px; padding: 16px; display: flex; align-items: center; gap: 16px; }
+.choca-sel__precio { margin-top: 8px; }
+/* El texto de stock que arma WooCommerce viene con estilos del tema (borde, relleno): se limpian. */
+.choca-sel__stock p, .choca-sel__stock .stock { border: 0 !important; padding: 0 !important; background: none !important; box-shadow: none !important; }
+.choca-sel__info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+/* Miniatura de la variante elegida: la foto cambia arriba, acá se ve sin subir. */
+.choca-sel__img { flex: none; align-self: center; width: 80px; height: 80px; padding: 0; border: 1px solid var(--choca-line); border-radius: 10px; overflow: hidden; background: #EFE4D3; cursor: pointer; }
+.choca-sel__img[hidden] { display: none; }
+.choca-sel__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.choca-sel__linea { font-weight: 700; font-size: 16px; }
+.choca-sel__extra { font-size: 14px; color: var(--choca-muted); }
+.choca-sel__stock:empty { display: none; }
+.choca-sel__stock, .choca-sel__stock p { margin: 6px 0 0 !important; font-weight: 700; font-size: 15px; color: var(--choca-green) !important; }
+.choca-sel__stock.is-pocas, .choca-sel__stock.is-pocas p { color: var(--choca-low) !important; }
+.choca-sel__precio { flex: none; font-family: var(--choca-font-display); font-weight: 800; font-size: 26px; line-height: 1; }
+
+.choca-cuotas { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; background: var(--choca-green-bg); border: 1px solid var(--choca-green-line); }
+.choca-cuotas__icono { flex: none; color: var(--choca-green); display: flex; }
+.choca-cuotas__titulo { font-weight: 700; font-size: 16px; }
+.choca-cuotas__bajada { font-size: 14px; color: var(--choca-muted); }
+
+/* Botón de compra: una sola unidad por compra desde la landing (la cantidad se oculta). */
+.choca-form .woocommerce-variation-add-to-cart { display: flex; flex-direction: column; gap: 6px; }
+.choca-form .quantity { display: none !important; }
+.choca-form .single_add_to_cart_button {
+	width: 100%; height: 56px; border-radius: 12px !important; border: 0 !important; background: var(--choca-navy) !important; color: var(--choca-cream) !important;
+	display: flex !important; align-items: center; justify-content: center; gap: 10px;
+	font-family: var(--choca-font-display) !important; font-weight: 800 !important; font-size: 16px !important; letter-spacing: .04em; text-transform: none !important; opacity: 1 !important;
+}
+.choca-form .single_add_to_cart_button.disabled { background: var(--choca-line) !important; color: var(--choca-navy) !important; font-weight: 700 !important; font-size: 15px !important; letter-spacing: 0; cursor: not-allowed; }
+.choca-link--wa { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; }
+.choca-link--wa svg { color: var(--choca-wa); }
+
+/* ---------- Barra fija (solo mobile) ---------- */
+.choca-barra { display: none; }
+@media (max-width: 1023px) {
+	.choca-barra {
+		position: fixed; left: 0; right: 0; bottom: 0; z-index: 999;
+		display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+		background: var(--choca-cream); border-top: 1px solid var(--choca-line); box-shadow: 0 -6px 20px rgba(40, 70, 84, .10);
+	}
+	body.choca-con-barra { padding-bottom: 80px; }
+}
+.choca-barra__precio { flex: 1 1 auto; min-width: 0; }
+.choca-barra p { margin: 0; }
+.choca-barra__monto { font-family: var(--choca-font-display); font-weight: 800; font-size: 18px; line-height: 1.1; }
+.choca-barra__cuotas { font-size: 14px; color: var(--choca-muted); }
+.choca-barra__wa { flex: none; width: 52px; height: 52px; border-radius: 12px; border: 2px solid var(--choca-navy); display: flex; align-items: center; justify-content: center; background: var(--choca-white); color: var(--choca-wa); }
+.choca-barra__comprar { flex: none; height: 52px; padding: 0 22px; border-radius: 12px; background: var(--choca-navy); color: var(--choca-cream) !important; text-decoration: none; display: flex; align-items: center; font-family: var(--choca-font-display); font-weight: 800; font-size: 15px; letter-spacing: .03em; }
+
+/* ---------- Botón flotante de WhatsApp (solo desktop) ---------- */
+.choca-wa-flotante { display: none; }
+@media (min-width: 1024px) {
+	.choca-wa-flotante {
+		position: fixed; right: 32px; bottom: 32px; z-index: 999;
+		width: 64px; height: 64px; border-radius: 100px;
+		display: flex; align-items: center; justify-content: center;
+		background: #1A7F45; color: #FFFFFF !important; text-decoration: none;
+		box-shadow: 0 8px 24px rgba(40, 70, 84, .25);
+		transition: transform .15s ease, box-shadow .15s ease;
+	}
+	.choca-wa-flotante:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(40, 70, 84, .30); }
+	.choca-wa-flotante:focus-visible { outline: 3px solid #BC4E4F; outline-offset: 3px; }
+}
+
+/* ---------- Ajustes v1.2 ---------- */
+/* Lupa de la galería: botón redondo sobre la foto, arriba a la derecha (no empuja la imagen). */
+.choca-hero .woocommerce-product-gallery { position: relative; }
+.choca-hero .woocommerce-product-gallery__trigger {
+	position: absolute !important; top: 12px !important; right: 12px !important; left: auto !important; z-index: 4;
+	width: 40px; height: 40px; border-radius: 100px; background: rgba(255, 255, 255, .92);
+	display: flex !important; align-items: center; justify-content: center;
+	font-size: 0 !important; line-height: 0; text-indent: 0; overflow: hidden; text-decoration: none;
+	box-shadow: 0 2px 8px rgba(40, 70, 84, .15);
+}
+.choca-hero .woocommerce-product-gallery__trigger * { display: none !important; }
+.choca-hero .woocommerce-product-gallery__trigger::before {
+	content: ""; display: block; position: static; width: 18px; height: 18px; border: 0; transform: none; background: none;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") center / contain no-repeat;
+	background-color: #284654;
+}
+.choca-hero .woocommerce-product-gallery__trigger::after { display: none !important; content: none !important; }
+@media (min-width: 1024px) { .choca-hero .woocommerce-product-gallery__trigger { top: 20px !important; right: 20px !important; } }
+/* La galería arranca pegada arriba, alineada con el título. */
+.choca-hero__galeria .woocommerce-product-gallery, .choca-hero__galeria .woocommerce-product-gallery__wrapper { margin-top: 0 !important; padding-top: 0 !important; }
+
+/* Mensaje de WooCommerce cuando no hay variaciones disponibles. */
+.choca-form .stock.out-of-stock, .choca-form p.stock { margin: 0; padding: 14px 16px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E6D9C6; color: #A63E3F; font-weight: 700; }
+.choca-wa-flotante svg { display: block; }
+
+/* ---------- Carrito del header [choca_carrito] ---------- */
+.choca-carrito { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #284654 !important; text-decoration: none; }
+.choca-carrito:hover { color: #BC4E4F !important; }
+.choca-carrito__n {
+	position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 100px;
+	background: #BC4E4F; color: #FFFFFF; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 800; font-size: 11px; line-height: 18px; text-align: center;
+}
+.choca-carrito__n[hidden] { display: none; }
+
+/* Nuestro selector nunca ofrece combinaciones que no existen: el aviso de WooCommerce no hace falta. */
+.choca-hero .wc-no-matching-variations { display: none !important; }
+
+/* Preguntas frecuentes (acordeón de Elementor): el tema le agrega margen al último párrafo y la respuesta queda desbalanceada. */
+.elementor-accordion .elementor-tab-content p:last-child { margin-bottom: 0; }
+
+/* "Qué incluye": el último ítem (icon-box) no tenía el relleno de los otros tres y el título quedaba pegado a la línea. */
+/* Según la versión de Elementor, el relleno va en el contenedor interno o en el widget mismo: se aplica en uno solo. */
+.elementor-widget-icon-box + .elementor-widget-icon-box:last-child > .elementor-widget-container,
+.elementor-widget-icon-box + .elementor-widget-icon-box:last-child:not(:has(> .elementor-widget-container)) { padding-top: 16px !important; padding-bottom: 16px !important; }
+/* Preguntas frecuentes: aire arriba y abajo de cada respuesta. */
+.elementor-accordion .elementor-tab-content { padding-top: 16px !important; padding-bottom: 20px !important; }
