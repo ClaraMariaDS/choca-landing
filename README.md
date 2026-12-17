@@ -78,6 +78,16 @@ choca-landing/
 └── README.es.md
 ```
 
+## How it was built
+
+The plugin was built with [Claude](https://claude.ai) (Anthropic) as a coding assistant. My role:
+
+- Defined, together with the design lead, the business rules: which answers map to which length and width, what to show when stock runs low, and how a shopper should move from the landing page to checkout.
+- Directed the implementation and reviewed each change against WooCommerce's behavior.
+- Tested every version on the live store and iterated on real bugs (see the [CHANGELOG](CHANGELOG.md): the variant selector fix in 1.7.2 and the cache-safe cart counter in 1.6.1).
+
+I'm using this codebase to deepen my PHP and WooCommerce hooks knowledge.
+
 ## Credits
 
 Built by Confluencia, a studio from La Plata, Argentina.

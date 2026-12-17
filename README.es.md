@@ -78,6 +78,16 @@ choca-landing/
 └── README.es.md             En español
 ```
 
+## Cómo se hizo
+
+El plugin se construyó con [Claude](https://claude.ai) (Anthropic) como asistente de programación. Mi parte:
+
+- Definí, junto con quien lideró el diseño, las reglas de negocio: qué respuesta lleva a qué largo y ancho, qué mostrar cuando queda poco stock y cómo pasa una persona de la landing al checkout.
+- Dirigí la implementación y revisé cada cambio contra el comportamiento de WooCommerce.
+- Probé cada versión en la tienda real y fui corrigiendo bugs reales (ver el [CHANGELOG](CHANGELOG.md): el arreglo del selector en la 1.7.2 y el contador del carrito a prueba de caché en la 1.6.1).
+
+Estoy usando este código para profundizar en PHP y en los hooks de WooCommerce.
+
 ## Autoría
 
 Confluencia, estudio de La Plata, Argentina.
