@@ -2,6 +2,8 @@
 
 > 🇬🇧 [Read in English](README.md)
 
+<p align="center"><img src="docs/demo.gif" alt="Choca Landing en mobile: el asistente hace dos preguntas, recomienda largo y ancho, y la tarjeta de selección se actualiza con foto, stock y precio" width="320"></p>
+
 Plugin de WordPress que convierte una página armada con Elementor (versión gratis) en una landing de venta de un solo producto de WooCommerce, con un asistente que ayuda a elegir la variante.
 
 Se hizo para Choca, una marca argentina de correas de paseo para perros con funda de neopreno y porta bolsas de regalo. Se lanzó en noviembre de 2026 como la landing de la tienda.

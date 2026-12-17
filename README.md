@@ -6,6 +6,8 @@ Built for Choca, an Argentine brand of dog leashes with a neoprene handle and a 
 
 > 🇪🇸 [Leer en español](README.es.md)
 
+<p align="center"><img src="docs/demo.gif" alt="Choca Landing on mobile: the assistant asks two questions, recommends length and width, and the selection card updates with photo, stock and price" width="320"></p>
+
 ## The problem
 
 Choca sells one product in many combinations of length, width and color, with small stock per variant. A grid of dropdowns made shoppers hesitate, and sales were lost. The plugin replaces that grid with a short, guided flow:
