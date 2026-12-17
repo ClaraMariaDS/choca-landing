@@ -4,7 +4,7 @@
 
 Plugin de WordPress que convierte una página armada con Elementor (versión gratis) en una landing de venta de un solo producto de WooCommerce, con un asistente que ayuda a elegir la variante.
 
-Se hizo para [choca.com.ar](https://choca.com.ar), la tienda de Choca, una marca argentina de correas de paseo para perros con funda de neopreno y porta bolsas de regalo.
+Se hizo para Choca, una marca argentina de correas de paseo para perros con funda de neopreno y porta bolsas de regalo. Se lanzó en noviembre de 2026 como la landing de la tienda.
 
 ## Qué resuelve
 
@@ -73,7 +73,9 @@ choca-landing/
 │   ├── choca-landing.css    Estilos de la landing
 │   └── choca-checkout.css   Estilos de carrito y checkout
 ├── CHANGELOG.md             Qué cambió en cada versión
-└── README.md
+├── LICENSE
+├── README.md                En inglés
+└── README.es.md             En español
 ```
 
 ## Autoría
@@ -84,3 +86,7 @@ Confluencia, estudio de La Plata, Argentina.
 - **Florencia**: experiencia de usuario y diseño.
 
 Las reglas de negocio y la lógica del asistente las definieron juntas.
+
+## Licencia
+
+GPL-2.0 o posterior, como WordPress.

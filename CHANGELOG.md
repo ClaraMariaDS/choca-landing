@@ -2,7 +2,7 @@
 
 ## Unreleased
 - Plugin version lives in a single constant (`CHOCA_LANDING_VERSION`) used for cache busting.
-- Added GPL-2.0-or-later license header.
+- Added GPL-2.0-or-later license (header and LICENSE file).
 
 ## 1.7.3 (2026-12-06)
 - "What's included": same padding on the last item as on the others.
@@ -29,4 +29,4 @@
 - Links to the Shop page point straight to the landing page (`woocommerce_get_shop_page_permalink` filter).
 
 ## 1.6.0 (2026-11-27)
-- Version released at the launch of choca.com.ar.
+- Version released at the launch of the Choca store.

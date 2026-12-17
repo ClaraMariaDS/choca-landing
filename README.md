@@ -2,7 +2,7 @@
 
 A WordPress plugin that turns a page built with Elementor (free version) into a single-product sales landing page for WooCommerce, with a guided assistant that helps shoppers pick the right variant.
 
-Built for [choca.com.ar](https://choca.com.ar), the online store of Choca, an Argentine brand of dog leashes with a neoprene handle and a free poop-bag holder.
+Built for Choca, an Argentine brand of dog leashes with a neoprene handle and a free poop-bag holder. Launched in November 2026 as the store's landing page.
 
 > 🇪🇸 [Leer en español](README.es.md)
 
@@ -73,7 +73,9 @@ choca-landing/
 │   ├── choca-landing.css    Landing page styles
 │   └── choca-checkout.css   Cart and checkout styles
 ├── CHANGELOG.md
-└── README.md
+├── LICENSE
+├── README.md
+└── README.es.md
 ```
 
 ## Credits
